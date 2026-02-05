@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra - Sabor da Terra</title>
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <a href="index.html">
+                <img src="logos/logo.png" alt="Sabor da Terra">
+            </a>
+        </div>
+        <h1>Finalizar Compra</h1>
+    </header>
+
+    <!-- Container Principal -->
+    <div class="container">
+        <!-- Formulário -->
+        <div class="form-section">
+            <form id="checkout-form">
+                <!-- Dados Pessoais -->
+                <div class="box">
+                    <h2><i class="fas fa-user"></i> Dados Pessoais</h2>
+                    <input type="text" id="nome" placeholder="Nome Completo *" required>
+                    <input type="email" id="email" placeholder="E-mail *" required>
+                    <input type="tel" id="telefone" placeholder="Telefone *" required>
+                </div>
+
+                <!-- Endereço -->
+                <div class="box">
+                    <h2><i class="fas fa-map-marker-alt"></i> Endereço de Entrega</h2>
+                    <input type="text" id="endereco" placeholder="Endereço *" required>
+                    <div class="row">
+                        <input type="text" id="numero" placeholder="Número *" required>
+                        <input type="text" id="complemento" placeholder="Complemento">
+                    </div>
+                    <div class="row">
+                        <input type="text" id="bairro" placeholder="Bairro *" required>
+                        <input type="text" id="cidade" placeholder="Cidade *" required>
+                        <select id="estado" required>
+                            <option value="">Estado *</option>
+                            <option value="SP">SP</option>
+                            <option value="RJ">RJ</option>
+                            <option value="MG">MG</option>
+                            <option value="ES">ES</option>
+                            <option value="PR">PR</option>
+                            <option value="SC">SC</option>
+                            <option value="RS">RS</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pagamento -->
+                <div class="box">
+                    <h2><i class="fas fa-credit-card"></i> Método de Pagamento</h2>
+                    <div class="payment-options">
+                        <label class="payment-card">
+                            <input type="radio" name="pagamento" value="pix" required>
+                            <div class="payment-content">
+                                <i class="fas fa-qrcode"></i>
+                                <span>PIX</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="radio" name="pagamento" value="credito">
+                            <div class="payment-content">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Crédito</span>
+                            </div>
+                        </label>
+                        <label class="payment-card">
+                            <input type="radio" name="pagamento" value="debito">
+                            <div class="payment-content">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Débito</span>
+                            </div>
+                        </label>
+                    </div>
+                    <div id="payment-info" class="info-box"></div>
+                </div>
+
+                <a href="carrinho.html" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Voltar ao Carrinho
+                </a>
+            </form>
+        </div>
+
+        <!-- Resumo do Pedido -->
+        <div class="summary-section">
+            <div class="box">
+                <h2>Resumo do Pedido</h2>
+                <div id="produtos-lista"></div>
+                <div class="totals">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Frete:</span>
+                        <span id="frete">A combinar</span>
+                    </div>
+                    <div class="total-row total">
+                        <span>Total:</span>
+                        <span id="total">R$ 0,00</span>
+                    </div>
+                </div>
+                <button type="submit" form="checkout-form" class="btn-finalizar">
+                    <i class="fas fa-check-circle"></i> Finalizar Pedido
+                </button>
+                <div class="security">
+                    <i class="fas fa-lock"></i>
+                    <span>Compra 100% segura</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+</html>
